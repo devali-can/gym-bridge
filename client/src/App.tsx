@@ -6,6 +6,7 @@ import { MemberLayout } from './layouts/MemberLayout';
 import type { WorkspacePage } from './layouts/RoleLayout';
 import { TrainerLayout, trainerPages } from './layouts/TrainerLayout';
 import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 import { Classes } from './pages/admin/Classes';
 import { Members } from './pages/admin/Members';
 import { Memberships } from './pages/admin/Memberships';
@@ -30,6 +31,7 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route element={<RoleGuard role="GYM_ADMIN" />}>
             <Route path="/admin" element={<AdminLayout />}>
               {placeholderRoutes(adminPages.filter(({ path }) => path === '' || path === 'exercises'))}

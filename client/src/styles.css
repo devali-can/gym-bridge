@@ -147,6 +147,17 @@ button:disabled {
   margin-top: 0.5rem;
 }
 
+.auth-alternate {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.auth-alternate a {
+  color: var(--accent-dark);
+  font-weight: 650;
+}
+
 .notice,
 .form-error {
   margin-bottom: 0;

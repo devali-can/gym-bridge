@@ -1,7 +1,14 @@
 import { z } from 'zod';
+import { invitationEmail } from '../auth/schema';
 
 const empty = z.strictObject({});
 const noBody = empty.optional();
+
+export const createInvitationSchema = z.object({
+  body: z.strictObject({ email: invitationEmail }),
+  query: empty,
+  params: empty,
+});
 
 export const listUsersSchema = z.object({
   body: noBody,

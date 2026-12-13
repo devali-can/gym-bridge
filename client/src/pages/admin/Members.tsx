@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { api } from '../../api/client';
 import type { User } from '../../types';
 import { InlineError, LoadFeedback } from './AdminFeedback';
+import { MemberInvitation } from './MemberInvitation';
 import { useAdminAction, useAdminData } from './adminData';
 import './admin.css';
 
@@ -87,19 +88,23 @@ function TrainerAssignment({
 
 export function Members() {
   const { data: users, setData, error, retry } = useAdminData(loadUsers);
-  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState<'add' | 'invite' | null>(null);
   const trainers = users?.filter(({ role }) => role === 'TRAINER') ?? [];
 
   return (
     <section className="admin-page" aria-labelledby="members-heading">
       <div className="admin-heading">
         <h1 id="members-heading">Members</h1>
-        <button type="button" disabled={!users} onClick={() => setAdding(true)}>Add user</button>
+        <div className="admin-actions">
+          <button type="button" onClick={() => setForm('invite')}>Invite member</button>
+          <button type="button" className="button-secondary" disabled={!users} onClick={() => setForm('add')}>Add user</button>
+        </div>
       </div>
-      {adding && (
-        <UserForm onClose={() => setAdding(false)} onCreated={(user) => {
+      {form === 'invite' && <MemberInvitation onClose={() => setForm(null)} />}
+      {form === 'add' && (
+        <UserForm onClose={() => setForm(null)} onCreated={(user) => {
           setData((current) => current ? [user, ...current] : [user]);
-          setAdding(false);
+          setForm(null);
         }} />
       )}
       {!users ? <LoadFeedback error={error} retry={retry} /> : (

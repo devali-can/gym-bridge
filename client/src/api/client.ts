@@ -117,12 +117,16 @@ export const api = {
   auth: {
     login: (body: { email: string; password: string }) =>
       request<{ token: string; user: User }>('/auth/login', { method: 'POST', body, public: true }),
+    register: (body: { name: string; email: string; password: string; invitation: string }) =>
+      request<{ user: User }>('/auth/register', { method: 'POST', body, public: true }),
     me: (signal?: AbortSignal) => request<{ user: User }>('/auth/me', { signal }),
   },
   users: {
     list: (role?: Role) => request<{ users: User[] }>(withQuery('/users', { role })),
     create: (body: Pick<User, 'name' | 'email'> & { password: string; role: 'TRAINER' | 'MEMBER' }) =>
       request<{ user: User }>('/users', { method: 'POST', body }),
+    inviteMember: (email: string) =>
+      request<{ invitation: string }>('/users/invitations', { method: 'POST', body: { email } }),
     assignTrainer: (id: string, trainerId: string | null) =>
       request<{ user: User }>(`/users/${encodeURIComponent(id)}/trainer`, {
         method: 'PATCH', body: { trainerId },

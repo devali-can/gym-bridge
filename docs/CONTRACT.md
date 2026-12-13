@@ -148,14 +148,17 @@ JWT HS256, secret JWT_SECRET, expiry 8h, claims: sub (userId), role, gymId (null
 Middleware order: authenticate -> requireRole(...roles) -> handler. authenticate sets req.auth: AuthContext.
 gymIdOf(req) returns req.auth.gymId or throws FORBIDDEN.
 Passwords: bcryptjs, cost 10.
+Member invitations are signed HS256 with a key derived from JWT_SECRET for this purpose, expire after 24h, and bind one email to the issuing admin's gym. Public registration is the exception to req.auth tenant scoping: it gets its gym exclusively from the verified invitation. Invitation tokens are never session tokens. The existing unique email constraint prevents multiple accounts from being created with the same invitation.
 
 ## 6. API (all JSON; ids in the path are uuid; GYM = any gym user: GYM_ADMIN, TRAINER, MEMBER)
 GET  /health -> { ok: true } (public)
 POST /auth/login { email, password } -> { token, user: User } (public)
+POST /auth/register { name, email, password, invitation } -> 201 { user: User } (public). The email must match the invitation, and the password must be at least 8 characters and at most 72 UTF-8 bytes. The resulting role is MEMBER. Invalid or expired invitation, or an email mismatch, returns 400 VALIDATION. Existing email returns 409 CONFLICT.
 GET  /auth/me -> { user } (any)
 
 GET  /users?role=  (GYM_ADMIN) -> { users: User[] } own gym
 POST /users { name, email, password, role: 'TRAINER'|'MEMBER' } (GYM_ADMIN) -> 201 { user }; duplicate email CONFLICT
+POST /users/invitations { email } (GYM_ADMIN) -> 201 { invitation: string }. The admin shares the invitation with the intended member.
 PATCH /users/:id/trainer { trainerId: uuid|null } (GYM_ADMIN) -> { user }. Target must be a MEMBER of the gym, trainer a TRAINER of the gym, else NOT_FOUND.
 GET  /trainer/members (TRAINER) -> { users } members assigned to the caller
 
