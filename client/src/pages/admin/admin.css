@@ -1,0 +1,154 @@
+.admin-page {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.admin-heading,
+.admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.admin-panel {
+  min-width: 0;
+  padding: clamp(0.9rem, 3vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: 1rem;
+}
+
+.admin-panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-panel h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.admin-fields,
+.admin-detail {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  min-width: 0;
+}
+
+.admin-fields label {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.admin-page input,
+.admin-page select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #899c96;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-page th,
+.admin-page td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-page thead th {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.admin-page tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.admin-page th small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.admin-page td:has(select) {
+  min-width: 12rem;
+}
+
+.admin-page .table-scroll button {
+  white-space: nowrap;
+}
+
+.admin-actions,
+.admin-load-error {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.admin-actions {
+  margin-top: 0.9rem;
+}
+
+.admin-actions-cell .admin-actions {
+  margin: 0;
+}
+
+.admin-error {
+  margin-block: 0.55rem 0;
+}
+
+.admin-empty {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+
+.admin-detail {
+  row-gap: 1.3rem;
+}
+
+.admin-payments {
+  min-width: 0;
+}
+
+.admin-payments .table-scroll {
+  margin-block: 0.55rem 0.9rem;
+}
+
+.admin-number {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 40rem) {
+  .admin-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .admin-detail {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 1.5rem;
+  }
+}

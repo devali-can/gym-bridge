@@ -1,0 +1,164 @@
+.member-page,
+.member-home-panels {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.member-panel {
+  min-width: 0;
+  padding: clamp(0.9rem, 3vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.member-heading,
+.member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.member-heading {
+  justify-content: space-between;
+}
+
+.member-page h2,
+.member-page h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.member-page h2 {
+  font-size: 1.2rem;
+}
+
+.member-page h3 {
+  font-size: 1.05rem;
+}
+
+.member-muted {
+  margin: 0.3rem 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-heading + .member-list,
+.member-panel h2 + .member-list {
+  margin-top: 0.7rem;
+}
+
+.member-list-item {
+  padding-block: 0.55rem;
+}
+
+.member-list-item + .member-list-item {
+  border-top: 1px solid var(--border);
+}
+
+.member-status {
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.4rem;
+  background: #eff2ef;
+  color: #364d46;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.member-status[data-status='OPEN'],
+.member-status[data-status='ACTIVE'],
+.member-status[data-status='CONFIRMED'] {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.member-status[data-status='WAITLISTED'] {
+  color: #745119;
+  background: #fff4da;
+}
+
+.member-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.65rem 0 0;
+}
+
+.member-dates dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.member-dates dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.member-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.member-fields label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.member-page input,
+.member-page select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #899c96;
+  border-radius: 0.55rem;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 400;
+}
+
+.member-submit,
+.member-retry,
+.member-panel .table-scroll {
+  margin-top: 0.7rem;
+}
+
+.member-panel th,
+.member-panel td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.member-panel thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.member-panel tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .member-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 55rem) {
+  .member-home-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

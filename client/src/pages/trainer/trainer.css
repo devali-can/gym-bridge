@@ -1,0 +1,184 @@
+.trainer-page,
+.trainer-plan-form,
+.trainer-plan-versions {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.trainer-panel {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.trainer-heading,
+.trainer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.trainer-heading {
+  justify-content: space-between;
+}
+
+.trainer-page h2,
+.trainer-page h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.trainer-page h2 {
+  font-size: 1.25rem;
+}
+
+.trainer-page h3 {
+  font-size: 1.05rem;
+}
+
+.trainer-muted,
+.trainer-empty {
+  margin: 0.35rem 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.trainer-member-list,
+.trainer-plan-versions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainer-member-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.trainer-member-link {
+  display: grid;
+  min-height: 44px;
+  padding: 0.65rem 0.55rem;
+  border-radius: 0.45rem;
+  text-decoration: none;
+}
+
+.trainer-member-link:hover {
+  background: var(--accent-soft);
+}
+
+.trainer-member-name {
+  font-weight: 650;
+  color: var(--accent-dark);
+}
+
+.trainer-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-self: start;
+  color: var(--accent-dark);
+  text-underline-offset: 0.2rem;
+}
+
+.trainer-retry,
+.trainer-plan-form,
+.trainer-plan-versions,
+.trainer-panel .table-scroll {
+  margin-top: 0.7rem;
+}
+
+.trainer-plan-version,
+.trainer-exercise-row {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.6rem, 2vw, 1rem);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+}
+
+.trainer-current {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.trainer-panel th,
+.trainer-panel td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.trainer-panel thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.trainer-panel tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.trainer-exercise-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.trainer-exercise-picker {
+  grid-column: 1 / -1;
+}
+
+.trainer-start-date,
+.trainer-catalog-form label {
+  width: min(100%, 20rem);
+}
+
+.trainer-catalog-form {
+  margin-block: 0.7rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--accent-soft);
+}
+
+.trainer-catalog-form .trainer-actions {
+  margin-top: 0.65rem;
+}
+
+.trainer-page label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.trainer-page input,
+.trainer-page select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #899c96;
+  border-radius: 0.55rem;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 400;
+}
+
+@media (min-width: 48rem) {
+  .trainer-exercise-row {
+    grid-template-columns: minmax(10rem, 2fr) repeat(3, minmax(4rem, 1fr)) auto;
+  }
+
+  .trainer-exercise-picker {
+    grid-column: auto;
+  }
+}
