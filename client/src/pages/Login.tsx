@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { useAuth } from '../auth/AuthProvider';
 import { roleHome, SessionFeedback } from '../auth/RoleGuard';
 
 export function Login() {
   const { user, login, notice, restoring, restoreError } = useAuth();
+  const { state } = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +37,9 @@ export function Login() {
         <div className="brand">GymBridge</div>
         <h1 id="login-heading">Sign in</h1>
         {notice && <p className="notice" role="status">{notice}</p>}
+        {state?.registered === true && (
+          <p className="notice" role="status">Account created. Sign in to continue.</p>
+        )}
         {error && <p className="form-error" role="alert">{error}</p>}
         <form className="login-form" onSubmit={submit} aria-busy={submitting}>
           <label htmlFor="email">Email</label>
@@ -60,6 +64,7 @@ export function Login() {
           />
           <button type="submit" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'}</button>
         </form>
+        <p className="auth-alternate">New member? <Link to="/register">Create a member account</Link></p>
       </section>
     </main>
   );
