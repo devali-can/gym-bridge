@@ -55,3 +55,20 @@
 - Added `server/src/test/concurrency.ts`, `concurrency.test.ts`, `runConcurrency.ts`, and `isolation.test.ts`. Wired the concurrency npm script to the test-only runner.
 - The 51-case isolation matrix checks foreign resource IDs, token-scoped endpoints, and response leaks. All five rounds of simultaneous booking produced one confirmed and four waitlisted.
 - On disposable PostgreSQL on D:, `npm test` passed all 127 tests and `npm run concurrency` printed `confirmed 1, waitlisted 4`. The build and strict type check passed.
+
+## Demo deployment verification
+- Restored missing platform-specific optional dependencies in `server/package-lock.json`. Clean installs and production builds passed for client and API.
+- On disposable PostgreSQL 17, the compiled migration succeeded twice. Demo-only seeding, role logins, `/health`, CORS, and a direct SPA route passed.
+- All 127 tests passed. `npm run concurrency` reported `confirmed 1, waitlisted 4`.
+- Hosted deployment is pending access to the hosting account.
+
+## Hosted demo deployment
+- Deployed commit `ff18c54` to Render as a static site and a Node web service, backed by a dedicated Frankfurt PostgreSQL database.
+- Verified https://gymbridge-demo.onrender.com, the API `/health` response, all three demo role logins, and reloading `/member/classes` with seeded class data.
+- Seeded the empty demo database once and removed the seed step from the API start command. Redeploys run migrations and start the API.
+- The existing GitHub commit deployed with `npm install --include=dev` for the API. The lockfile repair remains local.
+
+## Member registration
+- Added the sign-in link, public member registration form, and gym-admin invitation flow. Invitations bind a member email and gym for 24 hours.
+- Client and API builds passed. The registration tests type-check. Local service checks passed for signing, expiry, tenant scoping, validation, hashing, and route wiring with a mocked database query.
+- PostgreSQL integration tests and cloud deploy remain pending because this session blocks local database connections and GitHub network access.
